@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funko POP на моей полке</title>
+<style>
+:root{
+  --bg:#050505;
+  --bg-2:#0e0d10;
+  --panel:#111013;
+  --ink:#f6f1e8;
+  --muted:#9a9289;
+  --muted-2:#6b645e;
+  --line:rgba(255,255,255,.08);
+  --accent:#ff4a30;
+  --accent-2:#ff9a3d;
+  --hp:#e8b84f;
+  --st:#ff4d5e;
+  --cn:#48c9a6;
+  --font-script:Georgia,"Times New Roman",serif;
+  --font-body:-apple-system,"Segoe UI",system-ui,sans-serif;
+}
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; }
+button{ font-family:inherit; color:inherit; background:none; border:none; text-align:inherit; }
+
+.grain{
+  position:fixed; inset:0; z-index:999; pointer-events:none;
+  opacity:0.045; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.glow{
+  position:fixed; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(420px circle at var(--gx,50%) var(--gy,30%), rgba(255,90,50,.10), transparent 60%);
+  transition:background .1s linear;
+}
+
+.eyebrow{
+  font-family:var(--font-body);
+  font-size:.7rem;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  margin:0 0 14px;
+  display:inline-flex; align-items:center; gap:8px;
+  color:var(--accent-2);
+}
+.eyebrow::before{ content:""; width:18px; height:3px; background:currentColor; border-radius:2px; }
+.eyebrow--hp{ color:var(--hp); }
+.eyebrow--st{ color:var(--st); }
+.eyebrow--cn{ color:var(--cn); }
+
+h2{
+  font-family:var(--font-body);
+  font-weight:900;
+  letter-spacing:-.01em;
+  font-size:clamp(1.7rem, 4vw, 2.6rem);
+  margin:0 0 4px;
+  text-wrap:balance;
+}
+
+/* ---- topbar ---- */
+.topbar{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(5,5,5,0.65);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar__inner{
+  max-width:1180px; margin:0 auto; padding:14px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.topbar__logo{
+  font-family:var(--font-script);
+  font-style:italic;
+  font-weight:700;
+  font-size:1.05rem;
+  letter-spacing:.01em;
+  text-decoration:none;
+  color:inherit;
+  cursor:pointer;
+  transition:color .2s ease;
+}
+.topbar__logo:hover{ color:var(--accent-2); }
+.topbar__nav{ display:flex; gap:26px; }
+.topbar__nav a{
+  position:relative;
+  font-size:.82rem; text-decoration:none; color:var(--muted);
+  transition:color .2s ease;
+  padding-bottom:3px;
+}
+.topbar__nav a::after{
+  content:""; position:absolute; left:0; right:100%; bottom:0; height:1px;
+  background:var(--accent); transition:right .28s cubic-bezier(.2,.8,.2,1);
+}
+.topbar__nav a:hover{ color:var(--ink); }
+.topbar__nav a:hover::after{ right:0; }
+
+/* ---- hero ---- */
+.hero{
+  position:relative; min-height:100vh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  overflow:hidden;
+  padding:120px 24px 40px;
+  background:
+    radial-gradient(ellipse 900px 500px at 50% 8%, rgba(255,74,48,.10), transparent 65%),
+    var(--bg);
+}
+.hero__content{
+  position:relative; z-index:2; text-align:center;
+  max-width:760px;
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero__content{ animation:rise .9s cubic-bezier(.2,.8,.2,1) both; }
+}
+@keyframes rise{ from{ opacity:0; transform:translateY(20px); } to{ opacity:1; transform:translateY(0); } }
+
+/* sparkle burst logo */
+.spark{
+  position:relative; width:130px; height:130px; margin:0 auto 8px;
+  animation:spin-slow 26s linear infinite;
+}
+@keyframes spin-slow{ to{ transform:rotate(360deg); } }
+.spark .dot{
+  position:absolute; border-radius:50%;
+  animation:twinkle 2.6s ease-in-out infinite;
+}
+@keyframes twinkle{ 0%,100%{ opacity:.32; transform:scale(.72); } 50%{ opacity:1; transform:scale(1); } }
+
+.hero__title{
+  font-weight:900;
+  letter-spacing:-.02em;
+  margin:6px 0 20px;
+  text-wrap:balance;
+}
+.hero__title .line1{
+  display:block;
+  font-family:var(--font-script);
+  font-style:italic;
+  font-weight:700;
+  font-size:clamp(2.1rem, 7vw, 3.6rem);
+  background:linear-gradient(100deg, var(--accent) 15%, var(--accent-2) 85%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  margin-bottom:2px;
+}
+.hero__title .line2{
+  display:block;
+  font-size:clamp(1.9rem, 6.2vw, 3.1rem);
+  color:var(--ink);
+}
+.hero__subtitle{
+  font-size:clamp(1rem, 1.8vw, 1.12rem);
+  color:var(--muted);
+  max-width:520px;
+  margin:0 auto 30px;
+}
+
+.hero__cta{
+  display:flex; align-items:center; gap:0;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:6px;
+  max-width:420px; margin:0 auto 22px;
+}
+.hero__cta span{
+  flex:1; padding:10px 18px; font-size:.9rem; color:var(--muted); text-align:left;
+}
+.hero__cta button{
+  position:relative;
+  border:none; border-radius:999px; cursor:pointer;
+  background:linear-gradient(100deg, var(--accent), var(--accent-2));
+  color:#160a06; font-weight:800; font-size:.85rem;
+  padding:11px 22px;
+  transition:transform .18s ease, box-shadow .18s ease;
+  will-change:transform;
+}
+.hero__cta button:hover{
+  box-shadow:0 10px 26px rgba(255,74,48,.35);
+}
+
+.hero__proof{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  font-size:.82rem; color:var(--muted-2);
+}
+.hero__avatars{ display:flex; }
+.hero__avatars img{
+  width:26px; height:26px; border-radius:50%; object-fit:cover;
+  border:2px solid var(--bg);
+  margin-left:-8px;
+}
+.hero__avatars img:first-child{ margin-left:0; }
+
+.hero__stats{
+  display:flex; justify-content:center; flex-wrap:wrap; gap:10px;
+  margin-top:26px;
+}
+.stat-pill{
+  font-size:.78rem; font-weight:700;
+  border:1px solid rgba(246,241,232,0.18);
+  border-radius:999px;
+  padding:8px 16px;
+  color:var(--ink);
+  background:rgba(255,255,255,0.03);
+  text-decoration:none;
+  display:inline-block;
+  cursor:pointer;
+  transition:background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.stat-pill:hover{
+  background:rgba(255,74,48,.12);
+  border-color:rgba(255,74,48,.5);
+  transform:translateY(-2px);
+}
+.stat-pill b{ color:var(--accent-2); }
+
+/* ---- fan strip ---- */
+.fan-wrap{ width:100%; max-width:1180px; margin-top:56px; position:relative; z-index:2; }
+.fan{
+  display:flex; justify-content:flex-start; align-items:flex-end;
+  gap:0; padding:20px 24px 24px;
+  overflow-x:auto; scroll-snap-type:x proximity;
+  -ms-overflow-style:none; scrollbar-width:none;
+}
+.fan::-webkit-scrollbar{ display:none; }
+@media (min-width:1080px){
+  .fan{ justify-content:center; overflow-x:visible; }
+}
+.fan__card{
+  flex:0 0 148px; margin-right:-20px;
+  scroll-snap-align:center;
+  border-radius:16px; overflow:hidden; position:relative;
+  aspect-ratio:3/4;
+  background:var(--panel);
+  border:1px solid var(--line);
+  box-shadow:0 18px 34px rgba(0,0,0,.55);
+  transform:rotate(var(--r,0deg));
+  transition:transform .4s cubic-bezier(.2,.8,.2,1), opacity .3s ease, filter .3s ease, z-index 0s;
+  cursor:pointer;
+}
+.fan__card:last-child{ margin-right:0; }
+.fan__card img{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .5s ease;
+}
+.fan__card:hover img{ transform:scale(1.06); }
+.fan__card:hover{
+  transform:rotate(0deg) translateY(-16px) scale(1.07);
+  z-index:5;
+}
+.fan:hover .fan__card:not(:hover){ opacity:.5; filter:saturate(.65) brightness(.85); }
+.fan__label{
+  position:absolute; left:0; right:0; bottom:0; z-index:2;
+  padding:24px 12px 12px;
+  background:linear-gradient(180deg, transparent, rgba(0,0,0,.85) 70%);
+}
+.fan__label b{ display:block; font-size:.86rem; color:#ffffff; }
+.fan__label span{ display:block; font-size:.68rem; color:var(--muted); margin-top:2px; }
+.fan__dot{ display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:5px; }
+
+.hero__scroll{
+  position:absolute; bottom:16px; left:50%; transform:translateX(-50%); z-index:2;
+  width:22px; height:34px; border:2px solid var(--muted-2); border-radius:12px;
+}
+.hero__scroll span{
+  position:absolute; top:6px; left:50%; width:4px; height:8px;
+  background:var(--accent); transform:translateX(-50%); border-radius:2px;
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero__scroll span{ animation:scrollcue 1.7s ease-in-out infinite; }
+}
+@keyframes scrollcue{ 0%{opacity:1;top:6px;} 70%{opacity:0;top:16px;} 100%{opacity:0;top:6px;} }
+
+/* ---- reveal on scroll ---- */
+.reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.reveal.is-in{ opacity:1; transform:translateY(0); }
+
+/* ---- fandom sections ---- */
+.fandom{ padding:110px 24px 10px; max-width:1180px; margin:0 auto; }
+.fandom__head{ margin-bottom:44px; }
+.fandom__count{ color:var(--muted); font-size:.95rem; margin:0; }
+
+.rows{ display:flex; flex-direction:column; gap:26px; }
+
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:stretch;
+  background:var(--panel);
+  border:1px solid var(--line);
+  overflow:hidden;
+  min-height:360px;
+  border-radius:14px;
+}
+.row:nth-child(even){ direction:rtl; }
+.row:nth-child(even) > *{ direction:ltr; }
+
+.row__photo{
+  position:relative;
+  padding:0; border:none; margin:0;
+  cursor:pointer; overflow:hidden;
+  background:var(--bg-2);
+  display:block;
+  perspective:800px;
+}
+.row__photo img{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .35s ease, filter .4s ease;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.row__photo:hover img{ filter:brightness(.68); }
+.row__zoom{
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:.8rem; letter-spacing:.04em;
+  color:var(--tag, var(--accent));
+  opacity:0; transition:opacity .25s ease;
+  text-shadow:0 2px 8px rgba(0,0,0,.6);
+}
+.row__photo:hover .row__zoom{ opacity:1; }
+
+.row__body{
+  padding:44px 46px;
+  display:flex; flex-direction:column; justify-content:center;
+  border-left:3px solid var(--tag, var(--accent));
+}
+.row__tag{
+  font-family:var(--font-body);
+  font-weight:800; font-size:.7rem; letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--tag, var(--accent));
+  margin:0 0 12px;
+}
+.row__body h3{
+  font-family:var(--font-body);
+  font-weight:900;
+  font-size:clamp(1.3rem, 2.4vw, 1.8rem);
+  margin:0 0 16px;
+  text-wrap:balance;
+}
+.row__body p.story{
+  color:var(--muted);
+  font-size:1.02rem;
+  line-height:1.7;
+  margin:0;
+  max-width:46ch;
+}
+
+/* ---- footer ---- */
+.site-footer{
+  text-align:center;
+  padding:80px 24px 60px;
+  color:var(--muted);
+}
+.site-footer p{ margin:0 0 6px; }
+.site-footer .small{ font-size:.85rem; color:var(--muted-2); }
+
+/* ---- lightbox ---- */
+.lightbox{
+  position:fixed; inset:0; z-index:200;
+  background:rgba(4,3,5,0.95);
+  display:none; align-items:center; justify-content:center;
+  padding:40px 24px;
+}
+.lightbox.is-open{ display:flex; }
+.lightbox img{
+  max-width:100%; max-height:82vh; object-fit:contain;
+  border:1px solid var(--line); border-radius:8px;
+}
+.lightbox__close{
+  position:absolute; top:20px; right:22px;
+  background:none; border:1px solid rgba(255,255,255,0.2);
+  color:var(--ink); width:40px; height:40px; font-size:1.1rem;
+  cursor:pointer; border-radius:50%;
+}
+.lightbox__close:hover{ background:rgba(255,255,255,0.08); }
+.lightbox__close:focus-visible,
+.row__photo:focus-visible,
+.fan__card:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+@media (max-width:760px){
+  .topbar__nav{ gap:14px; }
+  .topbar__nav a{ font-size:.74rem; }
+  .fandom{ padding:80px 18px 4px; }
+  .row{ grid-template-columns:1fr; min-height:0; }
+  .row:nth-child(even){ direction:ltr; }
+  .row__photo{ aspect-ratio:4/3; }
+  .row__body{ padding:30px 22px; border-left:none; border-top:3px solid var(--tag, var(--accent)); }
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="topbar__logo" href="#top">pop · шкаф</a>
+    <nav class="topbar__nav">
+      <a href="#hp">Гарри Поттер</a>
+      <a href="#st">Странные дела</a>
+      <a href="#cn">Мультфильмы</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero__content">
+      <div class="spark" aria-hidden="true">
+        <span class="dot" style="width:16px;height:16px;top:44%;left:46%;background:var(--accent);animation-delay:.0s"></span>
+        <span class="dot" style="width:10px;height:10px;top:20%;left:52%;background:var(--accent-2);animation-delay:.2s"></span>
+        <span class="dot" style="width:8px;height:8px;top:30%;left:70%;background:var(--st);animation-delay:.4s"></span>
+        <span class="dot" style="width:12px;height:12px;top:52%;left:74%;background:var(--accent);animation-delay:.6s"></span>
+        <span class="dot" style="width:7px;height:7px;top:70%;left:66%;background:var(--hp);animation-delay:.8s"></span>
+        <span class="dot" style="width:13px;height:13px;top:76%;left:48%;background:var(--accent-2);animation-delay:1s"></span>
+        <span class="dot" style="width:8px;height:8px;top:70%;left:28%;background:var(--st);animation-delay:1.2s"></span>
+        <span class="dot" style="width:11px;height:11px;top:52%;left:18%;background:var(--accent);animation-delay:1.4s"></span>
+        <span class="dot" style="width:7px;height:7px;top:30%;left:24%;background:var(--hp);animation-delay:1.6s"></span>
+        <span class="dot" style="width:9px;height:9px;top:16%;left:38%;background:var(--accent-2);animation-delay:1.8s"></span>
+        <span class="dot" style="width:6px;height:6px;top:12%;left:60%;background:var(--cn);animation-delay:2s"></span>
+        <span class="dot" style="width:6px;height:6px;top:60%;left:58%;background:var(--cn);animation-delay:2.2s"></span>
+        <span class="dot" style="width:5px;height:5px;top:40%;left:60%;background:#fff;animation-delay:.5s"></span>
+        <span class="dot" style="width:5px;height:5px;top:38%;left:38%;background:#fff;animation-delay:1.1s"></span>
+      </div>
+      <p class="eyebrow">Личный архив · 10 фигурок</p>
+      <h1 class="hero__title">
+        <span class="line1">Funko POP</span>
+        <span class="line2">на моей полке</span>
+      </h1>
+      <p class="hero__subtitle">У каждой фигурки своя история: кто подарил, по какому случаю и почему она запомнилась. Вот они все, одна за другой.</p>
+
+      <div class="hero__cta">
+        <span>10 фигурок · 3 вселенные</span>
+        <button id="ctaScroll" type="button">Смотреть коллекцию</button>
+      </div>
+
+      <div class="hero__proof">
+        <span class="hero__avatars">
+          <img src="photo_5438518226104031418_w.jpg" alt="">
+          <img src="photo_5438518226104031425_w.jpg" alt="">
+          <img src="photo_5438518226104031421_w.jpg" alt="">
+        </span>
+        <span>каждая — с историей, ни одной случайной</span>
+      </div>
+
+      <div class="hero__stats">
+        <a class="stat-pill" href="#hp"><b id="cnt-hp">0</b> · Гарри Поттер</a>
+        <a class="stat-pill" href="#st"><b id="cnt-st">0</b> · Очень странные дела</a>
+        <a class="stat-pill" href="#cn"><b id="cnt-cn">0</b> · Мультфильмы</a>
+      </div>
+    </div>
+
+    <div class="fan-wrap">
+      <div class="fan" id="fanStrip">
+
+        <button class="fan__card" style="--r:-9deg" data-full="photo_5438518226104031418_w.jpg" aria-label="Хагрид">
+          <img src="photo_5438518226104031418_w.jpg" alt="Фигурка Funko POP Хагрида" loading="lazy">
+          <span class="fan__label"><b>Хагрид</b><span><span class="fan__dot" style="background:var(--hp)"></span>Harry Potter</span></span>
+        </button>
+
+        <button class="fan__card" style="--r:-5deg" data-full="photo_5438518226104031421_w.jpg" aria-label="Гермиона">
+          <img src="photo_5438518226104031421_w.jpg" alt="Фигурка Funko POP Гермионы Грейнджер" loading="lazy">
+          <span class="fan__label"><b>Гермиона</b><span><span class="fan__dot" style="background:var(--hp)"></span>Harry Potter</span></span>
+        </button>
+
+        <button class="fan__card" style="--r:-2deg" data-full="photo_5438518226104031422_w.jpg" aria-label="Чёрная метка">
+          <img src="photo_5438518226104031422_w.jpg" alt="Фигурка Funko POP Тёмная метка" loading="lazy">
+          <span class="fan__label"><b>Чёрная метка</b><span><span class="fan__dot" style="background:var(--hp)"></span>Harry Potter</span></span>
+        </button>
+
+        <button class="fan__card" style="--r:2deg" data-full="photo_5438518226104031420_w.jpg" aria-label="Уилл в изнанке">
+          <img src="photo_5438518226104031420_w.jpg" alt="Фигурка Funko POP Уилл в изнанке, диорама Castle Byers" loading="lazy">
+          <span class="fan__label"><b>Уилл в изнанке</b><span><span class="fan__dot" style="background:var(--st)"></span>Stranger Things</span></span>
+        </button>
+
+        <button class="fan__card" style="--r:-6deg" data-full="photo_5438518226104031417_w.jpg" aria-label="Уилл, 5 сезон">
+          <img src="photo_5438518226104031417_w.jpg" alt="Фигурка Funko POP Уилл из 5 сезона" loading="lazy">
+          <span class="fan__label"><b>Уилл (5 сезон)</b><span><span class="fan__dot" style="background:var(--st)"></span>Stranger Things</span></span>
+        </button>
+
+        <button class="fan__card" style="--r:7deg" data-full="photo_5438518226104031424_w.jpg" aria-label="Оди, 4 сезон">
+          <img src="photo_5438518226104031424_w.jpg" alt="Фигурка Funko POP Оди из 4 сезона" loading="lazy">
+          <span class="fan__label"><b>Оди (4 сезон)</b><span><span class="fan__dot" style="background:var(--st)"></span>Stranger Things</span></span>
+        </button>
+
+        <button class="fan__card" style="--r:-4deg" data-full="photo_5438518226104031423_w.jpg" aria-label="Лукас">
+          <img src="photo_5438518226104031423_w.jpg" alt="Фигурка Funko POP Лукас с бумбоксом" loading="lazy">
+          <span class="fan__label"><b>Лукас</b><span><span class="fan__dot" style="background:var(--st)"></span>Stranger Things</span></span>
+        </button>
+
+        <button class="fan__card" style="--r:5deg" data-full="photo_5438518226104031425_w.jpg" aria-label="Беззубик">
+          <img src="photo_5438518226104031425_w.jpg" alt="Фигурка Funko POP Беззубик, Как приручить дракона" loading="lazy">
+          <span class="fan__label"><b>Беззубик</b><span><span class="fan__dot" style="background:var(--cn)"></span>Драконы</span></span>
+        </button>
+
+        <button class="fan__card" style="--r:-3deg" data-full="photo_5438518226104031426_w.jpg" aria-label="Стич">
+          <img src="photo_5438518226104031426_w.jpg" alt="Фигурка Funko POP Стич, Лило и Стич" loading="lazy">
+          <span class="fan__label"><b>Стич</b><span><span class="fan__dot" style="background:var(--cn)"></span>Лило и Стич</span></span>
+        </button>
+
+        <button class="fan__card" style="--r:8deg" data-full="photo_5438518226104031432_w.jpg" aria-label="Кот в сапогах">
+          <img src="photo_5438518226104031432_w.jpg" alt="Фигурка Funko POP Кот в сапогах, Шрек" loading="lazy">
+          <span class="fan__label"><b>Кот в сапогах</b><span><span class="fan__dot" style="background:var(--cn)"></span>Шрек</span></span>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true"><span></span></div>
+  </section>
+
+  <section class="fandom" id="hp">
+    <div class="fandom__head reveal">
+      <p class="eyebrow eyebrow--hp">Фандом</p>
+      <h2>Гарри Поттер</h2>
+      <p class="fandom__count">3 фигурки</p>
+    </div>
+    <div class="rows">
+
+      <article class="row reveal" style="--tag:var(--hp)">
+        <button class="row__photo" data-full="photo_5438518226104031418_w.jpg" aria-label="Открыть фото Хагрида">
+          <img src="photo_5438518226104031418_w.jpg" alt="Фигурка Funko POP Хагрида" loading="lazy">
+          <span class="row__zoom">Смотреть фото →</span>
+        </button>
+        <div class="row__body">
+          <p class="row__tag">Harry Potter</p>
+          <h3>Хагрид</h3>
+          <p class="story">Самая первая фигурка, о которой стоит рассказать. Хагрида подарил мне брат на 8 Марта — в тот день у него в гостях был друг Максим, и мы вместе, всей компанией, распаковывали эту фигурку.</p>
+        </div>
+      </article>
+
+      <article class="row reveal" style="--tag:var(--hp)">
+        <button class="row__photo" data-full="photo_5438518226104031421_w.jpg" aria-label="Открыть фото Гермионы">
+          <img src="photo_5438518226104031421_w.jpg" alt="Фигурка Funko POP Гермионы Грейнджер" loading="lazy">
+          <span class="row__zoom">Смотреть фото →</span>
+        </button>
+        <div class="row__body">
+          <p class="row__tag">Harry Potter</p>
+          <h3>Гермиона</h3>
+          <p class="story">Моя вторая фигурка в коллекции — её купил папа. Тогда опыта с Funko POP у меня было совсем немного, и Гермиона стала важным вторым шагом в этом увлечении. Я была очень рада.</p>
+        </div>
+      </article>
+
+      <article class="row reveal" style="--tag:var(--hp)">
+        <button class="row__photo" data-full="photo_5438518226104031422_w.jpg" aria-label="Открыть фото Чёрной метки">
+          <img src="photo_5438518226104031422_w.jpg" alt="Фигурка Funko POP Тёмная метка" loading="lazy">
+          <span class="row__zoom">Смотреть фото →</span>
+        </button>
+        <div class="row__body">
+          <p class="row__tag">Harry Potter</p>
+          <h3>Чёрная метка</h3>
+          <p class="story">Третья фигурка — её подарил брат, но от лица папы, тоже на 8 Марта. Пожалуй, самая необычная вещь в моей коллекции: загадочная и завораживающая метка самого главного злодея из "Гарри Поттера".</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="fandom" id="st">
+    <div class="fandom__head reveal">
+      <p class="eyebrow eyebrow--st">Фандом</p>
+      <h2>Очень странные дела</h2>
+      <p class="fandom__count">4 фигурки</p>
+    </div>
+    <div class="rows">
+
+      <article class="row reveal" style="--tag:var(--st)">
+        <button class="row__photo" data-full="photo_5438518226104031420_w.jpg" aria-label="Открыть фото Уилла в изнанке">
+          <img src="photo_5438518226104031420_w.jpg" alt="Фигурка Funko POP Уилл в изнанке, диорама Castle Byers" loading="lazy">
+          <span class="row__zoom">Смотреть фото →</span>
+        </button>
+        <div class="row__body">
+          <p class="row__tag">Stranger Things</p>
+          <h3>Уилл в изнанке</h3>
+          <p class="story">Моя самая новая фигурка и прямо сейчас — самая любимая. У неё есть целая маленькая комната-диорама в комплекте, очень красивая и детально проработанная. Папа подарил её просто так, без повода.</p>
+        </div>
+      </article>
+
+      <article class="row reveal" style="--tag:var(--st)">
+        <button class="row__photo" data-full="photo_5438518226104031417_w.jpg" aria-label="Открыть фото Уилла, 5 сезон">
+          <img src="photo_5438518226104031417_w.jpg" alt="Фигурка Funko POP Уилл из 5 сезона" loading="lazy">
+          <span class="row__zoom">Смотреть фото →</span>
+        </button>
+        <div class="row__body">
+          <p class="row__tag">Stranger Things</p>
+          <h3>Уилл (5 сезон)</h3>
+          <p class="story">Очень красивая фигурка с белыми глазами — иногда даже немного пугающая, но мне она всё равно очень нравится. Подарок бабушки на день рождения. Спасибо ей огромное!</p>
+        </div>
+      </article>
+
+      <article class="row reveal" style="--tag:var(--st)">
+        <button class="row__photo" data-full="photo_5438518226104031424_w.jpg" aria-label="Открыть фото Оди, 4 сезон">
+          <img src="photo_5438518226104031424_w.jpg" alt="Фигурка Funko POP Оди из 4 сезона" loading="lazy">
+          <span class="row__zoom">Смотреть фото →</span>
+        </button>
+        <div class="row__body">
+          <p class="row__tag">Stranger Things</p>
+          <h3>Оди (4 сезон)</h3>
+          <p class="story">Эту фигурку подарил папа в честь окончания учёбы. Яркая и очень красивая — отличный способ отметить важное событие.</p>
+        </div>
+      </article>
+
+      <article class="row reveal" style="--tag:var(--st)">
+        <button class="row__photo" data-full="photo_5438518226104031423_w.jpg" aria-label="Открыть фото Лукаса">
+          <img src="photo_5438518226104031423_w.jpg" alt="Фигурка Funko POP Лукас с бумбоксом" loading="lazy">
+          <span class="row__zoom">Смотреть фото →</span>
+        </button>
+        <div class="row__body">
+          <p class="row__tag">Stranger Things</p>
+          <h3>Лукас</h3>
+          <p class="story">Моя первая фигурка из вселенной "Очень странные дела". Знаю, что не все считают этого персонажа особенным, но мне он очень нравится. Подарок папы — спасибо ему.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="fandom" id="cn">
+    <div class="fandom__head reveal">
+      <p class="eyebrow eyebrow--cn">Фандом</p>
+      <h2>Мультфильмы</h2>
+      <p class="fandom__count">3 фигурки</p>
+    </div>
+    <div class="rows">
+
+      <article class="row reveal" style="--tag:var(--cn)">
+        <button class="row__photo" data-full="photo_5438518226104031425_w.jpg" aria-label="Открыть фото Беззубика">
+          <img src="photo_5438518226104031425_w.jpg" alt="Фигурка Funko POP Беззубик, Как приручить дракона" loading="lazy">
+          <span class="row__zoom">Смотреть фото →</span>
+        </button>
+        <div class="row__body">
+          <p class="row__tag">Как приручить дракона</p>
+          <h3>Беззубик</h3>
+          <p class="story">Очень классная и объёмная фигурка. Подарила тётя Света на день рождения — совсем недавно, так что это одно из самых свежих пополнений коллекции.</p>
+        </div>
+      </article>
+
+      <article class="row reveal" style="--tag:var(--cn)">
+        <button class="row__photo" data-full="photo_5438518226104031426_w.jpg" aria-label="Открыть фото Стича">
+          <img src="photo_5438518226104031426_w.jpg" alt="Фигурка Funko POP Стич, Лило и Стич" loading="lazy">
+          <span class="row__zoom">Смотреть фото →</span>
+        </button>
+        <div class="row__body">
+          <p class="row__tag">Лило и Стич</p>
+          <h3>Стич</h3>
+          <p class="story">Самая первая и самая запоминающаяся фигурка во всей коллекции — именно с неё всё началось. Подарок папы.</p>
+        </div>
+      </article>
+
+      <article class="row reveal" style="--tag:var(--cn)">
+        <button class="row__photo" data-full="photo_5438518226104031432_w.jpg" aria-label="Открыть фото Кота в сапогах">
+          <img src="photo_5438518226104031432_w.jpg" alt="Фигурка Funko POP Кот в сапогах, Шрек" loading="lazy">
+          <span class="row__zoom">Смотреть фото →</span>
+        </button>
+        <div class="row__body">
+          <p class="row__tag">Шрек</p>
+          <h3>Кот в сапогах</h3>
+          <p class="story">Очень классная и красивая фигурка любимого кота из мультфильма "Шрек". Подарила бабушка, тоже на день рождения.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer class="site-footer reveal">
+    <p>10 фигурок, три вселенные и одна полка, которой ещё расти.</p>
+    <p class="small">Коллекция Funko POP</p>
+  </footer>
+
+</main>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox__close" id="lbClose" aria-label="Закрыть">✕</button>
+  <img id="lbImg" src="" alt="Увеличенное фото фигурки">
+</div>
+
+<script>
+(function(){
+
+  /* lightbox: works for both fandom rows and hero fan cards */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  document.querySelectorAll('.row__photo, .fan__card').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      lbImg.src = btn.getAttribute('data-full');
+      lb.classList.add('is-open');
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', function(){
+    lb.classList.remove('is-open');
+    lbImg.src = '';
+  });
+  lb.addEventListener('click', function(e){
+    if (e.target === lb) { lb.classList.remove('is-open'); lbImg.src=''; }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { lb.classList.remove('is-open'); lbImg.src=''; }
+  });
+
+  /* smooth-scroll cta button */
+  var cta = document.getElementById('ctaScroll');
+  if (cta) {
+    cta.addEventListener('click', function(){
+      var target = document.getElementById('hp');
+      if (target) target.scrollIntoView({ behavior:'smooth' });
+    });
+  }
+
+  /* ambient cursor glow */
+  var glow = document.querySelector('.glow');
+  if (window.matchMedia('(pointer:fine)').matches && glow) {
+    window.addEventListener('pointermove', function(e){
+      glow.style.setProperty('--gx', e.clientX + 'px');
+      glow.style.setProperty('--gy', e.clientY + 'px');
+    });
+  }
+
+  /* scroll reveal */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry, i){
+        if (entry.isIntersecting) {
+          var el = entry.target;
+          setTimeout(function(){ el.classList.add('is-in'); }, (i % 4) * 90);
+          io.unobserve(el);
+        }
+      });
+    }, { threshold:.18, rootMargin:'0px 0px -60px 0px' });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('is-in'); });
+  }
+
+  /* count-up stats in hero */
+  function countUp(el, to, duration){
+    var start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      el.textContent = Math.round(progress * to);
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  window.addEventListener('load', function(){
+    var targets = [['cnt-hp',3],['cnt-st',4],['cnt-cn',3]];
+    targets.forEach(function(t){
+      var el = document.getElementById(t[0]);
+      if (el) countUp(el, t[1], 900 + Math.random()*300);
+    });
+  });
+
+  /* 3d tilt on large fandom photos */
+  document.querySelectorAll('.row__photo').forEach(function(card){
+    var img = card.querySelector('img');
+    card.addEventListener('mousemove', function(e){
+      var rect = card.getBoundingClientRect();
+      var px = (e.clientX - rect.left) / rect.width - .5;
+      var py = (e.clientY - rect.top) / rect.height - .5;
+      img.style.transform = 'scale(1.06) rotateY(' + (px * 8) + 'deg) rotateX(' + (py * -8) + 'deg)';
+    });
+    card.addEventListener('mouseleave', function(){
+      img.style.transform = '';
+    });
+  });
+
+  /* magnetic cta button */
+  if (cta) {
+    cta.addEventListener('mousemove', function(e){
+      var rect = cta.getBoundingClientRect();
+      var mx = (e.clientX - rect.left - rect.width / 2) * .25;
+      var my = (e.clientY - rect.top - rect.height / 2) * .5;
+      cta.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+    });
+    cta.addEventListener('mouseleave', function(){
+      cta.style.transform = '';
+    });
+  }
+
+})();
+</script>
+
+</body>
+</html>
